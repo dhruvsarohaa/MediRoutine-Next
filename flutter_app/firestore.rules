@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Family sync. A family is `families/{CODE}`; its `members` list holds the anonymous-sign-in uids that
+// joined with the invite code. Records live in subcollections and only members can read or write them.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(code) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/families/$(code)).data.members;
+    }
+
+    match /families/{code} {
+      // Knowing the code is what lets a phone look the family up to join it (no listing).
+      allow get: if signedIn();
+
+      // Create a family whose only member is the creator (an existing code cannot be re-created).
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'createdAt'])
+        && request.resource.data.members == [request.auth.uid];
+
+      // The invite code admits a new phone. An empty family is retired.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && (
+          (request.auth.uid in resource.data.members &&
+            (request.resource.data.members == resource.data.members ||
+             request.resource.data.members == resource.data.members.removeAll([request.auth.uid])))
+          || (!(request.auth.uid in resource.data.members) && resource.data.members.size() > 0
+            && resource.data.members.size() < 20
+            && request.resource.data.members == resource.data.members.concat([request.auth.uid]))
+        );
+
+      allow delete: if false;
+
+      match /{collection}/{id} {
+        allow read, write: if isMember(code);
+      }
+    }
+  }
+}

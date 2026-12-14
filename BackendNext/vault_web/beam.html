@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared records · MediRoutine</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 42rem; padding: 2rem 1.25rem 4rem; margin: auto; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; }
+    h2 { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+    article { border-top: 1px solid GrayText; padding: 1.25rem 0; }
+    button { font: inherit; min-height: 2.75rem; padding: .5rem 1rem; cursor: pointer; }
+    #open { background: #b81937; border: 0; border-radius: .5rem; color: white; }
+    pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .meta { color: GrayText; overflow-wrap: anywhere; }
+  </style>
+  <script src="/vault/beam.js" defer></script>
+</head>
+<body>
+  <main>
+    <p>MediRoutine</p>
+    <h1>Shared medical records</h1>
+    <p id="status" role="status">This link is temporary. Open it only if the patient or caregiver intended to share these records with you.</p>
+    <button type="button" id="open" hidden>Show shared records</button>
+    <noscript>Enable JavaScript to view the records.</noscript>
+    <section id="records" aria-label="Medical documents"></section>
+  </main>
+</body>
+</html>

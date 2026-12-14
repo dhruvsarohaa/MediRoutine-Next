@@ -1,0 +1,90 @@
+[
+  {
+    "placeId": "osm_7622516649",
+    "doctorName": "Dr. Parveen Lakra",
+    "consultationFee": {
+      "amount": "₹1,000",
+      "source": "Lybrate · Sector 23 clinic",
+      "url": "https://www.lybrate.com/sonipat/doctor/dr-parveen-lakra-dermatologist-1",
+      "checkedOn": "2026-12-06"
+    },
+    "qualification": {
+      "qualification": "MBBS, MD Dermatology",
+      "source": "HexaHealth doctor profile",
+      "url": "https://www.hexahealth.com/sonipat/doctor/dr-parveen-lakra-dermatologist"
+    },
+    "appointmentContacts": [
+      {
+        "id": "noble-kundli",
+        "clinicName": "Noble Hospital Kundli",
+        "address": "Block A, TDI City, Club Road, Sector 58, Kundli, Sonipat, Haryana 131030",
+        "phone": "+918397003030",
+        "source": "Noble Hospital Kundli",
+        "url": "https://noblehospitalkundli.com/"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Lybrate · Sector 23 clinic",
+        "url": "https://www.lybrate.com/sonipat/clinic/dr-parveen-lakra",
+        "rating": 4.3
+      },
+      {
+        "source": "HexaHealth · Noble Hospital profile",
+        "url": "https://www.hexahealth.com/sonipat/doctor/dr-parveen-lakra-dermatologist",
+        "metric": "98% recommended",
+        "count": 99
+      }
+    ]
+  },
+  {
+    "placeId": "osm_12000543572",
+    "doctorName": "Dr. Prateek Nagrani",
+    "registration": {
+      "doctorName": "Dr. Prateek Nagrani",
+      "registrationNumber": "DMC/R/13762",
+      "council": "Delhi Medical Council"
+    },
+    "qualification": {
+      "qualification": "MBBS, MD Dermatology",
+      "source": "Max Healthcare doctor profile",
+      "url": "https://www.maxhealthcare.in/doctor/dr-prateek-nagrani"
+    },
+    "appointmentContacts": [
+      {
+        "id": "max-shalimar-bagh",
+        "clinicName": "Max Super Speciality Hospital, Shalimar Bagh",
+        "address": "FC 50, Max Wali Road, C and D Block, Shalimar Bagh, New Delhi 110088",
+        "phone": "+919268880303",
+        "source": "Max Healthcare appointment line",
+        "url": "https://www.maxhealthcare.in/doctor/dr-prateek-nagrani"
+      }
+    ],
+    "registrationFee": {
+      "amount": "₹200 may apply on the first visit",
+      "source": "MediBuddy · Max Shalimar Bagh",
+      "url": "https://www.medibuddy.in/doctor-consultations/delhi/hospital/max-multi-specialty-hospital-shalimar-bagh-new-delhi-opd-452294",
+      "checkedOn": "2026-12-06"
+    },
+    "consultationFee": {
+      "amount": "₹1,000",
+      "source": "Practo · Max Shalimar Bagh",
+      "url": "https://www.practo.com/delhi/doctor/prateek-nagrani-dermatologist",
+      "checkedOn": "2026-12-06"
+    },
+    "reviews": [
+      {
+        "source": "Practo · Dr. Prateek Nagrani",
+        "url": "https://www.practo.com/delhi/doctor/prateek-nagrani-dermatologist/recommended",
+        "metric": "Patient stories",
+        "count": 7
+      },
+      {
+        "source": "HexaHealth · Max Shalimar Bagh hospital",
+        "url": "https://www.hexahealth.com/Delhi/hospital/max-super-speciality-hospital-shalimar-bagh",
+        "rating": 4.3,
+        "count": 96
+      }
+    ]
+  }
+]

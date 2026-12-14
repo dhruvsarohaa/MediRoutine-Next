@@ -1,0 +1,5 @@
+tags:
+  golden:
+    # Parity renders (test/golden). Font rasterisation differs per OS, so they are not part of
+    # the normal run. Regenerate: flutter test --tags golden --run-skipped --update-goldens test/golden
+    skip: "parity renders; run with --tags golden --run-skipped --update-goldens"

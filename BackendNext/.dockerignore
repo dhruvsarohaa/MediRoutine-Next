@@ -1,0 +1,13 @@
+*
+!*.py
+!requirements.txt
+!doctor_osm_india.json
+!doctor_published_sources.json
+!pharmacy_osm_india.json
+!vault_web/
+!vault_web/beam.html
+!vault_web/beam.js
+!privacy_web/
+!privacy_web/delete-account.html
+!privacy_web/policy.html
+!privacy_web/style.css

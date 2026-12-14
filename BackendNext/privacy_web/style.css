@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light dark;
+  font: 100%/1.6 system-ui, sans-serif;
+  --link: #23538a;
+  --line: #c7cbd2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --link: #a9cffd; --line: #545b66; }
+}
+
+body { margin: 0; color: CanvasText; background: Canvas; }
+main { max-width: 45rem; margin: 0 auto; padding: clamp(1.25rem, 6vw, 4rem); }
+header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+section { margin-top: 2rem; }
+.app { margin: 0; font-weight: 700; }
+h1, h2 { line-height: 1.2; }
+h1 { margin: 0.35rem 0 1rem; font-size: clamp(2rem, 7vw, 3rem); }
+h2 { font-size: 1.3rem; }
+li + li { margin-top: 0.6rem; }
+a { color: var(--link); overflow-wrap: anywhere; }
+.action { display: inline-block; padding: 0.5rem 0.8rem; border: 1px solid var(--link); border-radius: 0.4rem; font-weight: 650; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
