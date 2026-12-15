@@ -1,6 +1,33 @@
-# MediRoutine
+<h1 align="center">MediRoutine Next</h1>
 
-MediRoutine helps families organize medicine reminders, review scanned prescriptions, find nearby doctors and share selected records with a temporary QR code. The Android app is built with Flutter. The FastAPI service in [BackendNext](BackendNext) handles authenticated requests for search, voice, prescription reading and the medical vault.
+<p align="center">
+  <b>Family medication companion for Android — Flutter client and hardened FastAPI backend (<code>BackendNext</code>) for dose reminders, prescription review, doctor &amp; pharmacy search, voice assistance, and a QR-shared medical vault.</b>
+</p>
+
+<p align="center">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Android-02569B?logo=flutter&logoColor=white">
+  <img alt="Dart" src="https://img.shields.io/badge/Dart-Flutter%20Client-0175C2?logo=dart&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-BackendNext-009688?logo=fastapi&logoColor=white">
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black">
+</p>
+
+---
+
+## Overview
+
+**MediRoutine Next** is the streamlined, production-hardened iteration of [MediRoutine](https://github.com/dhruvsarohaa/MediRoutine). It pairs a native Android Flutter client (`flutter_app/`) with a dedicated FastAPI service (`BackendNext/`) handling authenticated search, prescription parsing, voice assistance, and temporary QR-beamed medical vault sharing.
+
+| Capability | What it covers |
+|---|---|
+| **Family schedule & reminders** | Daily dose timeline, family member filters, dosage/frequency/time scheduling, and Firestore-backed family sync (`family_invite.py`) |
+| **Prescription scanner** | Server-side prescription image review and structured medication extraction (`prescription.py`, `gemini.py`) |
+| **Voice assistant & live transcription** | Spoken medication and health queries with policy guardrails and WebSocket live transcription (`voice.py`, `claude_voice.py`, `voice_policy.py`, `live_transcription.py`) |
+| **Doctor, pharmacy & camp discovery** | Area and specialty search backed by OpenStreetMap India datasets, published sources, pharmacy stock checks, and health camps (`doctors.py`, `pharmacies.py`, `pharmacy_stock.py`, `camps.py`, `places.py`) |
+| **Medical vault & QR sharing** | Encrypted record storage, backups, and temporary QR web viewer for sharing selected records (`vault.py`, `vault_store.py`, `vault_backup.py`, `vault_web/`) |
+| **Government schemes & privacy controls** | Searchable Indian healthcare schemes plus dedicated privacy policy & account-deletion endpoints (`privacy.py`, `privacy_web/`) |
+
+---
 
 ## Inside the app
 
@@ -12,30 +39,71 @@ MediRoutine helps families organize medicine reminders, review scanned prescript
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/schedule.png" width="254" alt="Schedule in dark mode with family filters"> | <img src="docs/screenshots/doctors.png" width="254" alt="Doctor search by area and specialty in dark mode"> | <img src="docs/screenshots/vault.png" width="254" alt="Empty medical vault in dark mode"> |
 
-These screenshots were rendered by the [Flutter widget tests](flutter_app/test/golden/parity_renders_test.dart) with fictional profiles and a fixed clock. Demo entries are illustrations only.
+These screenshots are rendered by the [Flutter golden widget tests](flutter_app/test/golden/parity_renders_test.dart) using synthetic profiles and a fixed clock.
+
+---
+
+## Repository structure
+
+```text
+.
+├── BackendNext/
+│   ├── app.py                 FastAPI application factory & routes
+│   ├── auth.py                Firebase Auth token verification
+│   ├── prescription.py        Prescription scanning & structured extraction
+│   ├── voice.py               Voice query pipeline, policy & live transcription
+│   ├── doctors.py             Doctor directory search (OSM India + published sources)
+│   ├── pharmacies.py          Pharmacy search & stock lookup
+│   ├── camps.py               Health camp discovery
+│   ├── vault.py               Encrypted medical vault, backups & QR web beam
+│   ├── family_invite.py       Family group invite & sync support
+│   ├── privacy.py             Privacy policy & account deletion routes
+│   ├── settings.py            Environment configuration
+│   ├── Dockerfile             Python 3.12-slim container build
+│   └── tests/                 Pytest suites across all backend modules
+├── flutter_app/               Flutter Android client (backendNext flavor, golden tests, Firestore rules)
+├── docs/screenshots/          Widget-rendered application screenshots
+└── .github/dependabot.yml     Weekly dependency updates (Python, Dart, Android)
+```
+
+---
 
 ## Run locally
 
-Use Python 3.12, a Flutter SDK that supports the [Dart constraint](flutter_app/pubspec.yaml), JDK 21 and an Android SDK. Start from the repository root. The commands below use PowerShell.
+Requires **Python 3.12**, a **Flutter SDK** matching [`flutter_app/pubspec.yaml`](flutter_app/pubspec.yaml), **JDK 21**, and an **Android SDK**.
 
-### BackendNext
+### 1. BackendNext (FastAPI)
 
 ```powershell
+# PowerShell (Windows)
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r BackendNext/requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest BackendNext/tests
 .\.venv\Scripts\python.exe -m uvicorn BackendNext.app:create_app --factory --host 127.0.0.1 --port 8100 --no-access-log
 ```
 
-Check `http://127.0.0.1:8100/health`. Set `FIREBASE_AUTH_PROJECT` to your development project before starting authenticated services. For optional integrations, supply the corresponding server environment variables described in [settings.py](BackendNext/settings.py). You can point `MEDIROUTINE_NEXT_ENV_FILE` at a protected file outside this checkout. Keep provider keys on the server. Use a separate development vault directory outside the repository.
+```bash
+# macOS / Linux
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r BackendNext/requirements-dev.txt
+pytest BackendNext/tests
+uvicorn BackendNext.app:create_app --factory --host 127.0.0.1 --port 8100 --no-access-log
+```
 
-### Android
+Verify the server at `http://127.0.0.1:8100/health`.
 
-Register `com.mediroutine.mediroutine.backendnext` in your own Firebase development project, enable anonymous sign-in and configure Firestore with the [family access rules](flutter_app/firestore.rules). Place your development `google-services.json` in `flutter_app/android/app/src/backendNext/`. The Android app uses Firebase's native configuration. The analyzer and widget tests can run without this file.
+- Set `FIREBASE_AUTH_PROJECT` to your Firebase development project before starting authenticated services.
+- Configure optional AI and integration keys via the server environment variables documented in [`BackendNext/settings.py`](BackendNext/settings.py), or point `MEDIROUTINE_NEXT_ENV_FILE` to a protected `.env` outside this checkout.
+- Keep all provider keys server-side and use a development vault directory outside the repository.
 
-In a second terminal with a USB device connected, run
+### 2. Android client (Flutter)
 
-```powershell
+1. Register `com.mediroutine.mediroutine.backendnext` in your Firebase development project, enable anonymous sign-in, and deploy [`flutter_app/firestore.rules`](flutter_app/firestore.rules).
+2. Place your development `google-services.json` at `flutter_app/android/app/src/backendNext/google-services.json` (the analyzer and widget tests can run without it).
+3. In a second terminal with an Android device connected over USB:
+
+```bash
 cd flutter_app
 flutter pub get --enforce-lockfile
 flutter analyze
@@ -44,16 +112,26 @@ adb reverse tcp:8100 tcp:8100
 flutter run --flavor backendNext --dart-define=API_BASE_URL=http://127.0.0.1:8100 --dart-define=USE_FAMILY_BACKEND=false
 ```
 
-Use an HTTPS endpoint for release builds and live voice transcription. Release signing requires local signing properties and a private keystore. This repository does not distribute them.
+Use an HTTPS backend URL for release builds and live voice transcription. Release signing requires local signing properties and a private keystore (not distributed in this repository).
 
-## Handling sensitive data
+---
 
-- Use synthetic data for tests, screenshots and issue reports. Keep prescriptions, medical records, account identifiers, logs and vault backups out of Git.
-- Run `gitleaks git . --redact` before pushing. Review the staged file list and all images separately.
-- Dependabot checks the Python, Dart and Android dependency manifests weekly. Review updates before merging.
-- This repository contains the Flutter client and BackendNext only. Production credentials, deployment configuration, binaries and prior Git history are excluded.
+## Security & sensitive data
+
+- Use synthetic data for tests, screenshots, and issue reports; never commit prescriptions, medical records, account identifiers, logs, or vault backups.
+- Run `gitleaks git . --redact` before pushing and review staged files and images.
+- Dependabot checks Python, Dart, and Android manifests weekly (`.github/dependabot.yml`).
+- Production credentials, deployment configs, signing keys, and release binaries are intentionally excluded.
+
+## Related repositories
+
+- [MediRoutine](https://github.com/dhruvsarohaa/MediRoutine) — full multi-platform hackathon repository (Flutter + FastAPI + Graphiti + GLM-OCR)
+- [medalert-swift](https://github.com/dhruvsarohaa/medalert-swift) — native SwiftUI / SwiftData iOS port
 
 ## Credits
 
-Directory data includes [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the Open Database License. Nunito is distributed under the [SIL Open Font License](flutter_app/assets/fonts/nunito/OFL.txt).
+Directory data includes [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the Open Database License (ODbL). Nunito is distributed under the [SIL Open Font License](flutter_app/assets/fonts/nunito/OFL.txt).
 
+## Author
+
+**Dhruv Saroha** · [@dhruvsarohaa](https://github.com/dhruvsarohaa)
