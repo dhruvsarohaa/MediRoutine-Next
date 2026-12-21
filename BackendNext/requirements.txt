@@ -4,5 +4,5 @@ google-auth==2.63.5
 httpx==0.29.0
 Pillow==13.0.0
 python-dotenv==1.2.4
-uvicorn==0.56.0
+uvicorn==0.58.0
 websockets==17.4
